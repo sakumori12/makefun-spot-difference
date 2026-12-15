@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror Harbor — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #14202e; color: #f3e9d2;
+         min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px 10px 22px; }
+  h1 { font-size: 30px; letter-spacing: 1px; color: #ffd98a; text-shadow: 0 2px 0 #7a4b12; }
+  .sub { font-size: 14px; color: #b9c9d6; margin: 3px 0 10px; font-style: italic; }
+  #hud { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+  .pill { background: #1e3147; border: 1px solid #3c5a7a; border-radius: 999px; padding: 6px 16px; font-size: 16px; }
+  .pill b { color: #ffd98a; }
+  #remain { background: #5a2d16; border-color: #c47b3a; font-size: 18px; }
+  #stage { display: flex; gap: 14px; }
+  .panel { position: relative; border: 4px solid #8a5a24; border-radius: 10px; overflow: hidden;
+           box-shadow: 0 8px 24px rgba(0,0,0,.55); cursor: crosshair; background:#000; }
+  .panel canvas { display: block; }
+  .tag { position: absolute; top: 8px; left: 8px; background: rgba(20,32,46,.78); color: #ffd98a;
+         padding: 2px 10px; border-radius: 999px; font-size: 13px; pointer-events: none; }
+  #bar { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  button { font-family: inherit; font-size: 16px; padding: 8px 20px; border-radius: 999px; cursor: pointer;
+           background: #c47b3a; color: #fff7e8; border: 2px solid #8a5a24; }
+  button:hover { background: #d98e47; }
+  button:disabled { opacity: .45; cursor: default; }
+  #msg { margin-top: 10px; font-size: 17px; min-height: 24px; color: #ffe9b8; text-align: center; }
+  #dots { display:flex; gap:6px; justify-content:center; margin-top:6px; }
+  .dot { width:14px; height:14px; border-radius:50%; border:2px solid #ffd98a; }
+  .dot.on { background:#7ee08a; border-color:#7ee08a; }
+  .keys { margin-top: 8px; font-size: 13px; color: #8fa6ba; }
+</style>
+</head>
+<body>
+<h1>⚓ Mirror Harbor</h1>
+<div class="sub">Two paintings of the same bay — but the painter changed a few things. Find every difference!</div>
+<div id="hud">
+  <span class="pill" id="levelPill">Level <b>1 · Harbor Dawn</b></span>
+  <span class="pill" id="remain">🔍 <b id="remainN">7</b> differences left</span>
+  <span class="pill">⏱ <b id="time">0:00</b></span>
+  <span class="pill">⭐ Score <b id="score">0</b></span>
+  <span class="pill">❌ Misses <b id="miss">0</b>/5</span>
+  <span class="pill">💡 Hints <b id="hints">3</b></span>
+</div>
+<div id="stage">
+  <div class="panel" id="panelL"><canvas id="cvL" width="560" height="400"></canvas><span class="tag">Original</span></div>
+  <div class="panel" id="panelR"><canvas id="cvR" width="560" height="400"></canvas><span class="tag">Copy</span></div>
+</div>
+<div id="dots"></div>
+<div id="msg">Click a difference in either painting.</div>
+<div id="bar">
+  <button id="hintBtn">💡 Hint (H)</button>
+  <button id="nextBtn" disabled>Next level ▶</button>
+  <button id="restartBtn">↻ Restart level (R)</button>
+  <button id="soundBtn">🔊 Sound on</button>
+</div>
+<div class="keys">Mouse: click the difference · Keys: H hint · R restart · N next level · M mute</div>
+<script src="src/scenes.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
